@@ -13,7 +13,7 @@
 
 <p align="center">
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-success?style=for-the-badge)](https://pharma-insight-ai-hazel.vercel.app/login)
+[![Live Demo](https://img.shields.io/badge/Live-Demo-success?style=for-the-badge)](https://pharma-insight-ai-hazel.vercel.app)
 [![GitHub](https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github)](https://github.com/ABXTechie/PharmaInsight-AI)
 [![Backend](https://img.shields.io/badge/Backend-API-46E3B7?style=for-the-badge)](https://pharmainsight-ai-backend.onrender.com/)
 
@@ -36,7 +36,7 @@
 
 ## 🚀 Live Application
 
-### [Open PharmaInsight AI →](https://pharma-insight-ai-hazel.vercel.app/login)
+### [Open PharmaInsight AI →](https://pharma-insight-ai-hazel.vercel.app)
 
 **Production Frontend:**  
 https://pharma-insight-ai-hazel.vercel.app/login
