@@ -1,4 +1,4 @@
-import { lazy } from "react";
+import { Suspense, lazy } from "react";
 import {
   BrowserRouter,
   Routes,
@@ -25,6 +25,12 @@ const SaleForm = lazy(() => import("./pages/sales/SaleForm"));
 const SaleDetails = lazy(() => import("./pages/sales/SaleDetails"));
 const Reports = lazy(() => import("./pages/reports/Reports"));
 const AI = lazy(() => import("./pages/ai/AI"));
+const Landing = lazy(() => import("./pages/landing/Landing"));
+
+// Dark placeholder that matches the landing hero while its chunk loads.
+const LandingFallback = () => (
+  <div className="min-h-screen bg-ink-950" aria-busy="true" aria-label="Loading PharmaInsight AI" />
+);
 
 const App = () => {
   return (
@@ -32,11 +38,18 @@ const App = () => {
       <Routes>
 
         {/* Public routes */}
+        <Route
+          path="/"
+          element={
+            <Suspense fallback={<LandingFallback />}>
+              <Landing />
+            </Suspense>
+          }
+        />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-
-        {/* Root → dashboard (ProtectedRoute redirects to /login if signed out) */}
-        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+        {/* Friendly alias: the existing sign-up page lives at /register */}
+        <Route path="/signup" element={<Navigate to="/register" replace />} />
 
         {/* Protected application */}
         <Route element={<ProtectedRoute />}>

@@ -62,6 +62,30 @@
   --color-mint-600: #16867b;
   --color-mint-700: #146b63;
 
+  /* Landing page — cinematic palette (public homepage only) */
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --color-night-950: #040914;
+  --color-night-900: #071022;
+  --color-night-800: #0c1a30;
+  --color-night-700: #132542;
+  --color-night-600: #1d3358;
+  --color-pharma-600: #1f55d6;
+  --color-pharma-500: #2f6df6;
+  --color-pharma-400: #5b8cff;
+  --color-pharma-300: #93b4ff;
+  --color-pharma-100: #e3ecff;
+  --color-signal-500: #12c6d6;
+  --color-signal-400: #3fe3ee;
+  --color-signal-300: #8cf0f5;
+  --color-iris-500: #7a67f0;
+  --color-iris-400: #a291ff;
+  --color-iris-300: #c6bcff;
+  --color-paper-50: #fbfaf7;
+  --color-paper-100: #f5f3ee;
+  --color-paper-200: #ebe7de;
+  --color-paper-300: #d9d3c6;
+
   --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 1px 3px rgb(16 24 40 / 0.03);
   --shadow-pop: 0 12px 32px -8px rgb(10 16 28 / 0.18), 0 4px 8px -4px rgb(10 16 28 / 0.08);
 
