@@ -47,12 +47,13 @@ const Login = () => {
 
   return (
     <AuthLayout
+      variant="login"
       title="Welcome back"
       subtitle="Sign in to PharmaInsight AI"
       footer={
         <>
           Don't have an account?{" "}
-          <Link to="/register" className="font-medium text-blue-600 hover:text-blue-700">
+          <Link to="/register" className="font-medium text-signal-300 underline-offset-4 hover:text-white hover:underline">
             Create one
           </Link>
         </>
@@ -62,7 +63,7 @@ const Login = () => {
 
       <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-slate-700">
+            <label htmlFor="email" className="auth-label">
               Email
             </label>
             <input
@@ -74,11 +75,11 @@ const Login = () => {
               placeholder="you@example.com"
               autoComplete="email"
               required
-              className="input h-11"
+              className="auth-input"
             />
           </div>
           <div>
-            <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-slate-700">
+            <label htmlFor="password" className="auth-label">
               Password
             </label>
             <input
@@ -90,11 +91,11 @@ const Login = () => {
               placeholder="Enter your password"
               autoComplete="current-password"
               required
-              className="input h-11"
+              className="auth-input"
             />
           </div>
 
-        <button type="submit" disabled={loading} className="btn-primary h-11 w-full">
+        <button type="submit" disabled={loading} className="lp-btn lp-btn-primary mt-2 w-full">
           {loading ? "Signing in..." : "Sign in"}
         </button>
       </form>
