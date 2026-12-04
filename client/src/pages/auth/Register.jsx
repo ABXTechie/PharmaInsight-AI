@@ -48,12 +48,13 @@ const Register = () => {
 
   return (
     <AuthLayout
+      variant="register"
       title="Create your account"
       subtitle="Start using PharmaInsight AI"
       footer={
         <>
           Already have an account?{" "}
-          <Link to="/login" className="font-medium text-blue-600 hover:text-blue-700">
+          <Link to="/login" className="font-medium text-signal-300 underline-offset-4 hover:text-white hover:underline">
             Sign in
           </Link>
         </>
@@ -63,7 +64,7 @@ const Register = () => {
 
       <form onSubmit={handleSubmit} className="space-y-5">
           <div>
-            <label htmlFor="name" className="mb-1.5 block text-sm font-medium text-slate-700">
+            <label htmlFor="name" className="auth-label">
               Full name
             </label>
             <input
@@ -72,14 +73,14 @@ const Register = () => {
               type="text"
               value={formData.name}
               onChange={handleChange}
-              placeholder="Full Name"
+              placeholder="Your full name"
               autoComplete="name"
               required
-              className="input h-11"
+              className="auth-input"
             />
           </div>
           <div>
-            <label htmlFor="email" className="mb-1.5 block text-sm font-medium text-slate-700">
+            <label htmlFor="email" className="auth-label">
               Email
             </label>
             <input
@@ -91,11 +92,11 @@ const Register = () => {
               placeholder="you@example.com"
               autoComplete="email"
               required
-              className="input h-11"
+              className="auth-input"
             />
           </div>
           <div>
-            <label htmlFor="password" className="mb-1.5 block text-sm font-medium text-slate-700">
+            <label htmlFor="password" className="auth-label">
               Password
             </label>
             <input
@@ -108,11 +109,11 @@ const Register = () => {
               autoComplete="new-password"
               minLength={6}
               required
-              className="input h-11"
+              className="auth-input"
             />
           </div>
 
-        <button type="submit" disabled={loading} className="btn-primary h-11 w-full">
+        <button type="submit" disabled={loading} className="lp-btn lp-btn-primary mt-2 w-full">
           {loading ? "Creating account..." : "Create account"}
         </button>
       </form>

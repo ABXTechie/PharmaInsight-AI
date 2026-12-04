@@ -1,76 +1,135 @@
+// Shared shell for Sign in and Sign up. Uses the same visual language as the
+// public homepage (dark atmosphere, engine diagram, display type, pill
+// buttons) so moving between them feels like one product. Layout only:
+// the pages keep their own form state and auth calls.
+import { Link } from "react-router-dom";
 import Icon from "../ui/Icon";
 import Logo from "../ui/Logo";
+import StaticEngine from "../landing/engine/StaticEngine";
+import { INTEL_NODES } from "../landing/engine/engineData";
 
-const highlights = [
-  { icon: "activity", title: "Live sales analytics", text: "Revenue, orders and customer performance in one view." },
-  { icon: "sparkles", title: "AI business insights", text: "Gemini-powered analysis grounded in your own data." },
-  { icon: "report", title: "Exportable reports", text: "Sales, customer, product and monthly reports with PDF export." },
-];
+const COPY = {
+  login: {
+    lead: "Welcome back to your",
+    accent: "intelligence engine.",
+    text: "Pick up where you left off: your sales, buying-pattern alerts, weekly brief and AI assistant are waiting.",
+    switchPrompt: "New to PharmaInsight?",
+    switchLabel: "Get Started",
+    switchTo: "/register",
+  },
+  register: {
+    lead: "Start seeing",
+    accent: "beyond sales.",
+    text: "Create an account, record your sales, and let PharmaInsight AI surface the patterns behind them.",
+    switchPrompt: "Already have an account?",
+    switchLabel: "Sign In",
+    switchTo: "/login",
+  },
+};
 
-const AuthLayout = ({ title, subtitle, children, footer }) => (
-  <div className="flex min-h-screen bg-white">
-    {/* Brand panel */}
-    <aside className="relative hidden w-[46%] max-w-[640px] flex-col justify-between overflow-hidden bg-ink-900 p-12 text-slate-300 lg:flex">
+const AuthLayout = ({ title, subtitle, children, footer, variant = "login" }) => {
+  const copy = COPY[variant] || COPY.login;
+
+  return (
+    <div className="auth hero-atmosphere grain relative isolate flex min-h-[100svh] flex-col overflow-hidden">
+      <div className="grid-lines pointer-events-none absolute inset-0 -z-10" aria-hidden="true" />
       <div
-        className="pointer-events-none absolute inset-0 opacity-[0.07]"
-        style={{
-          backgroundImage:
-            "linear-gradient(rgb(255 255 255) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255) 1px, transparent 1px)",
-          backgroundSize: "44px 44px",
-          maskImage: "radial-gradient(ellipse at 30% 40%, black 20%, transparent 75%)",
-        }}
+        className="pointer-events-none absolute -right-40 top-1/4 -z-10 h-[520px] w-[520px] rounded-full bg-iris-500/15 blur-[120px]"
         aria-hidden="true"
       />
-      <div
-        className="pointer-events-none absolute -bottom-40 -right-32 h-[420px] w-[420px] rounded-full bg-blue-500/20 blur-3xl"
-        aria-hidden="true"
-      />
 
-      <Logo className="relative" />
+      {/* Top bar — mirrors the homepage navigation */}
+      <header className="relative z-10">
+        <nav aria-label="Account" className="mx-auto flex h-[68px] max-w-7xl items-center justify-between px-5 sm:px-8">
+          <Link to="/" aria-label="PharmaInsight AI home" className="rounded-lg">
+            <Logo />
+          </Link>
+          <div className="flex items-center gap-2">
+            <Link
+              to="/"
+              className="hidden items-center gap-1.5 rounded-full px-4 py-2 text-sm text-slate-300 transition-colors hover:text-white sm:inline-flex"
+            >
+              <Icon name="arrowLeft" className="h-4 w-4" />
+              Back to home
+            </Link>
+            <span className="hidden text-sm text-slate-500 md:inline">{copy.switchPrompt}</span>
+            <Link to={copy.switchTo} className="lp-btn lp-btn-ghost min-h-10! px-4! text-sm">
+              {copy.switchLabel}
+            </Link>
+          </div>
+        </nav>
+      </header>
 
-      <div className="relative">
-        <p className="eyebrow text-mint-400">Pharmaceutical sales intelligence</p>
-        <h2 className="mt-4 max-w-md text-[34px] font-semibold leading-tight tracking-tight text-white">
-          The command center for your pharma business decisions.
-        </h2>
+      <main className="relative mx-auto grid w-full max-w-7xl flex-1 items-center gap-12 px-5 pb-12 pt-4 sm:px-8 lg:grid-cols-[1.05fr_minmax(0,460px)] lg:gap-16 lg:pb-16">
+        {/* Editorial side — the homepage story, condensed */}
+        <section aria-label="About PharmaInsight AI" className="relative hidden lg:block">
+          <p className="kicker intro text-signal-400" style={{ "--d": "60ms" }}>
+            Pharmaceutical sales intelligence
+          </p>
+          <p
+            className="intro mt-6 max-w-xl text-5xl font-semibold leading-[1.02] tracking-[-0.035em] text-white xl:text-[60px]"
+            style={{ "--d": "140ms" }}
+          >
+            {copy.lead}{" "}
+            <span className="serif-accent bg-linear-to-r from-signal-300 to-iris-300 bg-clip-text pr-1 text-transparent">
+              {copy.accent}
+            </span>
+          </p>
+          <p className="intro mt-5 max-w-md text-base leading-relaxed text-slate-300" style={{ "--d": "220ms" }}>
+            {copy.text}
+          </p>
 
-        <ul className="mt-10 space-y-6">
-          {highlights.map((item) => (
-            <li key={item.title} className="flex gap-4">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-mint-400">
-                <Icon name={item.icon} className="h-[18px] w-[18px]" />
-              </span>
-              <div>
-                <p className="text-sm font-medium text-white">{item.title}</p>
-                <p className="mt-0.5 text-sm text-slate-400">{item.text}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
+          <div className="intro-visual relative mt-6 flex items-center gap-6">
+            <div className="relative aspect-square w-[300px] shrink-0 xl:w-[340px]" aria-hidden="true">
+              <StaticEngine className="h-full w-full" />
+            </div>
+            <ul className="space-y-3" aria-label="What's inside">
+              {INTEL_NODES.map((node, i) => (
+                <li key={node.id} className="flex items-center gap-3 text-sm text-slate-300">
+                  <span
+                    className="flex h-6 w-6 items-center justify-center rounded-full border font-mono text-[10px]"
+                    style={{ borderColor: `${node.color}66`, color: node.color, background: `${node.color}14` }}
+                  >
+                    {i + 1}
+                  </span>
+                  {node.label}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
 
-      <p className="relative flex items-center gap-2 text-xs text-slate-500">
-        <Icon name="shield" className="h-4 w-4" />
-        Secured with token-based authentication
-      </p>
-    </aside>
+        {/* Form card */}
+        <div className="intro mx-auto w-full max-w-[460px]" style={{ "--d": "120ms" }}>
+          <div className="auth-card rounded-[28px] p-6 sm:p-9">
+            <p className="kicker text-signal-400 lg:hidden">Pharmaceutical sales intelligence</p>
+            <h1 className="mt-4 text-[30px] font-semibold leading-tight tracking-[-0.02em] text-white lg:mt-0">
+              {title}
+            </h1>
+            <p className="mt-2 text-sm text-slate-400">{subtitle}</p>
 
-    {/* Form panel */}
-    <main className="flex flex-1 items-center justify-center bg-slate-50 px-5 py-12 sm:px-8 lg:bg-white">
-      <div className="w-full max-w-[400px] animate-fade-in">
-        <Logo tone="dark" className="mb-10 lg:hidden" />
+            <div className="mt-8">{children}</div>
 
-        <div className="mb-8">
-          <h1 className="text-[28px] font-semibold tracking-tight text-slate-900">{title}</h1>
-          <p className="mt-2 text-sm text-slate-500">{subtitle}</p>
+            {footer && (
+              <div className="mt-8 border-t border-white/[0.07] pt-6 text-center text-sm text-slate-400">{footer}</div>
+            )}
+          </div>
+
+          <p className="mt-5 flex items-center justify-center gap-2 text-xs text-slate-500">
+            <Icon name="shield" className="h-4 w-4" />
+            JWT authentication · bcrypt-hashed passwords
+          </p>
+          <Link
+            to="/"
+            className="mt-3 flex items-center justify-center gap-1.5 text-sm text-slate-400 transition-colors hover:text-white sm:hidden"
+          >
+            <Icon name="arrowLeft" className="h-4 w-4" />
+            Back to home
+          </Link>
         </div>
-
-        {children}
-
-        {footer && <div className="mt-8 text-center text-sm text-slate-500">{footer}</div>}
-      </div>
-    </main>
-  </div>
-);
+      </main>
+    </div>
+  );
+};
 
 export default AuthLayout;
